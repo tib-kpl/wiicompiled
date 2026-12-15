@@ -8,6 +8,7 @@
 #endif
 #include "console_identity.h"
 #include "kartpad/system/wii_country.h"
+#include "kartpad/system/wii_language.h"
 #include "sc_serial_contract.h"
 #include <cstdlib>
 #include <cstddef>
@@ -71,6 +72,16 @@ extern "C" uint32_t SCGetAspectRatio_HLE()
 }
 
 PPC_NATIVE_OVERRIDE(801B1BE4, SCGetAspectRatio_HLE, uint32_t, (), ());
+
+// 0x801B1D0C -> SCGetLanguage()
+// The console language (SYSCONF IPL.LNG): 1 = English, 2 = German, 3 = French, 4 = Spanish,
+// 5 = Italian. The app chooses it with KARTPAD_LANGUAGE; English when it is not set.
+extern "C" uint32_t SCGetLanguage_HLE()
+{
+    return KartPad::System::WiiLanguageFromEnvironment();
+}
+
+PPC_NATIVE_OVERRIDE(801B1D0C, SCGetLanguage_HLE, uint32_t, (), ());
 
 // 0x801B1CAC -> SCGetEuRgb60Mode()
 // Returns: 0 = PAL50, 1 = PAL60/RGB60
